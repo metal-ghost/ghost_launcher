@@ -1,0 +1,65 @@
+html:has(.floating-top-bar),
+html:has(.floating-top-bar) body {
+  background: transparent;
+  overflow: hidden;
+}
+
+nav.floating-top-bar {
+  position: relative;
+  margin: 3px;
+  min-height: 46px;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid #625061;
+  border-radius: 17px;
+  background: linear-gradient(125deg, #261b28f7, #131319fa 65%);
+  color: #f7edf7;
+  font: 13px 'Segoe UI', sans-serif;
+}
+
+.floating-top-bar-brand,
+.floating-top-bar-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.floating-top-bar-brand {
+  padding: 0 7px 0 3px;
+  gap: 7px;
+}
+
+.floating-top-bar-brand img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.floating-top-bar button {
+  background: #ffffff0a;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+
+.floating-top-bar button:hover,
+.floating-top-bar button:focus-visible {
+  background: #593849;
+  border-color: #b27b98;
+}
+
+.floating-top-bar-error {
+  position: absolute;
+  right: 12px;
+  bottom: 1px;
+  background: #58213e;
+  color: white;
+  padding: 0 4px;
+}
+
+@media (max-width: 485px) {
+  .floating-top-bar-brand strong { display: none; }
+  .floating-top-bar button { padding-inline: 5px; }
+}

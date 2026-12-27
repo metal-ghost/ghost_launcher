@@ -1,0 +1,14 @@
+.wt-telemetry{margin-top:12px}.wt-telemetry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.wt-telemetry-head h3{margin:0 0 3px}.wt-telemetry-legend{display:flex;gap:9px 16px;flex-wrap:wrap;padding:16px 0 4px}.wt-telemetry-legend label{display:flex;align-items:center;gap:5px;font-size:12px;white-space:nowrap;cursor:pointer}.wt-telemetry-legend input{accent-color:var(--accent)}.wt-telemetry-legend i{width:12px;height:4px;display:inline-block;border-radius:4px}.wt-telemetry-chart{width:100%;height:auto;max-height:300px;display:block;overflow:visible}.wt-telemetry-chart text{opacity:.72}.wt-telemetry-status{display:flex;flex-direction:column;gap:4px;padding-top:5px;line-height:1.5}.wt-telemetry-status small{font-size:11px;opacity:.76}
+
+.wt-sensor-section{margin-top:16px;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);padding-top:12px}
+.wt-sensor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.wt-sensor-head h4{margin:0;font-size:14px}.wt-sensor-head select{min-width:130px;padding:6px;border-radius:6px}
+.wt-sensor-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:7px;max-height:210px;overflow:auto;padding:2px}
+.wt-sensor-row{display:flex;align-items:center;gap:8px;min-width:0;padding:7px;border:1px solid color-mix(in srgb,currentColor 12%,transparent);border-radius:8px}
+.wt-sensor-row label{display:flex;align-items:center;gap:5px;flex:1;min-width:0;cursor:pointer;font-size:12px}
+.wt-sensor-row label input{flex-shrink:0;accent-color:var(--accent)}
+.wt-sensor-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt-sensor-value{flex-shrink:0;font:600 11px monospace}
+.wt-sensor-row input[type=color]{width:28px;height:24px;padding:1px;flex-shrink:0;background:transparent;border:0;cursor:pointer}
+.wt-graph-wrap{position:relative;margin-top:8px}
+.wt-graph-empty{position:absolute;inset:30px 60px 30px 60px;display:grid;place-items:center;pointer-events:none;opacity:.65;font-size:12px;text-align:center}

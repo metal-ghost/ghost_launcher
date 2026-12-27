@@ -1,0 +1,35 @@
+// Dependency-free structural regression tests for the 2.20 migration.
+// Complements (does not replace) the browser-mocked tests in smoke.mjs.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const ts=require('typescript');
+const read=p=>fs.readFileSync(path.resolve(p),'utf8');
+const ui=read('src/main.tsx'),css=read('src/style.css'),rust=read('src-tauri/src/config.rs'),backend=read('src-tauri/src/websites.rs');
+const transformed=ts.transpileModule(ui,{fileName:'src/main.tsx',reportDiagnostics:true,compilerOptions:{jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}});
+assert.equal(transformed.diagnostics?.length||0,0,'TSX syntax');
+for(const tab of ['Library','Games','Websites','Windows Tools'])assert.ok(ui.includes(`'${tab}'`),tab);
+assert.ok(ui.includes("['Library','Games','Websites','Windows Tools']"),'header tabs');
+assert.ok(!ui.includes('className="themechoice"'),'theme should be in hamburger only');
+assert.ok(ui.includes('select aria-label="Theme"'),'theme accessible');
+for(const label of ['View mode','Icon Size','Cover Size','Card Style'])assert.ok(ui.includes(`aria-label="${label}"`),label);
+for(const style of ['Classic','Minimal','Modern','Glass','Neon','Flat','OLED'])assert.ok(css.includes(`[data-card-style="${style}"]`),style);
+assert.ok(!ui.includes('☆ Favorites'),'favorite button removed');
+assert.ok(ui.includes('website_metadata')&&ui.includes('website_favicon'));
+assert.ok(ui.includes('const saveWebsite=async'));
+assert.ok(ui.includes('const renameSiteCategory='));
+assert.ok(ui.includes('setSiteCategoryStyle'));
+assert.ok(ui.includes('backgroundColor:value'));
+assert.ok(ui.includes('beginSiteDrag')&&ui.includes('finishSiteDrag'));
+assert.ok(ui.includes('labelEffect(d.labelEffect,d.labelEffectIntensity)'));
+for(const key of ['websitesView','cardStylePreset'])assert.ok(rust.includes(`"${key}"`),key);
+const libraryKeys=rust.match(/const LIBRARY_KEYS:[^=]+=\s*&\[([^\]]+)\]/)?.[1]||'';
+for(const key of ['websiteCategories','websites'])assert.ok(libraryKeys.includes(`"${key}"`),key);
+assert.ok(rust.includes('"ghost_launcher.ini"'),'unified portable configuration');
+assert.ok(backend.includes('cache_paths'));
+assert.ok(backend.includes('website_metadata.ps1'));
+assert.ok(css.includes('nav.mainnav::before'),'centered categories');
+assert.ok(ui.includes('Window')||ui.includes('window-controls'));
+console.log('PASS source regression: 2.20 navigation, customization, website persistence and cache, manual ordering, core integrations, TSX syntax');

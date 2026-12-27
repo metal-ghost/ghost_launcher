@@ -1,0 +1,9 @@
+{
+  "identifier": "top-bar",
+  "windows": [
+    "top-bar"
+  ],
+  "permissions": [
+    "core:default"
+  ]
+}
